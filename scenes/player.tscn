@@ -1,11 +1,12 @@
 
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/weapon.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/player_movement.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/player_camera_rig.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player_soldier_visual.gd" id="6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape"]
 radius = 0.4
@@ -13,6 +14,9 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1")
+
+[node name="SoldierVisual" type="Node3D" parent="."]
+script = ExtResource("6")
 
 [node name="Movement" type="Node" parent="."]
 script = ExtResource("3")
