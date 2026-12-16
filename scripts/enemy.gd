@@ -206,6 +206,11 @@ func _build_soldier_appearance():
         soldier_model.add_child(animator)
         glb_animator = animator
         _apply_hostile_faction_look(soldier_model)
+        var texture_setup := preload("res://scripts/enemy_texture_materials.gd").new()
+        texture_setup.name = "EnemyTextureMaterials"
+        soldier_model.add_child(texture_setup)
+        var textured_surfaces: int = texture_setup.apply_to_model(soldier_model)
+        print("Enemy soldier PBR texture surfaces configured: ", textured_surfaces)
 
 func _apply_hostile_faction_look(model: Node3D) -> void:
     # Keep the imported fabric textures while shifting the overall tone toward
